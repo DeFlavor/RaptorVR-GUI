@@ -10,6 +10,10 @@ export type ServerStatusEvent = {
   message: string;
 };
 
+export type WifiScan =
+  | { state: 'ready'; names: string[] }
+  | { state: 'unavailable' | 'permission' };
+
 export type OSStats = {
   type: 'linux' | 'windows' | 'macos' | 'unknown';
 };
@@ -65,6 +69,7 @@ export interface IElectronAPI {
   installUpdate: () => Promise<void>;
   openUrl: (url: string) => Promise<void>;
   osStats: () => Promise<OSStats>;
+  scanWifi: () => Promise<WifiScan>;
   openLogsFolder: () => Promise<void>;
   openConfigFolder: () => Promise<void>;
   close: () => void;

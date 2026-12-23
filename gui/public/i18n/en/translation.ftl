@@ -1001,6 +1001,14 @@ onboarding-wifi_creds-description-v2 =
     Make sure to use a 2.4GHz Wi-Fi connection for your trackers!
 onboarding-wifi_creds-skip = Skip Wi-Fi settings
 onboarding-wifi_creds-submit = Submit!
+wifi-picker-label = Wi-Fi network
+wifi-picker-retry = Refresh networks
+wifi-picker-loading = Finding nearby networks…
+wifi-picker-select = Choose a Wi-Fi network
+wifi-picker-empty = No networks found. Turn on Wi-Fi, move closer to the router and refresh.
+wifi-picker-desktop = Use the RaptorVR desktop app on a computer with Wi-Fi to choose a network.
+wifi-picker-permission = Allow location access for RaptorVR in your system privacy settings so it can list nearby networks. Then refresh.
+wifi-picker-unavailable = Check that this computer has Wi-Fi turned on, then refresh. On Linux, make sure NetworkManager and nmcli are available.
 onboarding-wifi_creds-ssid =
     .label = Wi-Fi name
     .placeholder = Enter Wi-Fi name

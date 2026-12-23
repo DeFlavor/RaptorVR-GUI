@@ -1,3 +1,4 @@
+import { WifiNetworks } from './WifiNetworks';
 import { Localized, useLocalization } from '@fluent/react';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -26,7 +27,8 @@ export function SerialDetectionModal() {
   const [isOpen, setOpen] = useState<SerialDeviceT | null>(null);
   const [showWifiForm, setShowWifiForm] = useState(false);
 
-  const { handleSubmit, submitWifiCreds, formState, control } = useWifiForm();
+  const { handleSubmit, submitWifiCreds, formState, control, setValue } =
+    useWifiForm();
 
   const closeModal = () => {
     setOpen(null);
@@ -113,20 +115,7 @@ export function SerialDetectionModal() {
               </Typography>
             </div>
             <div className="flex flex-col gap-3 rounded-xl max-w-sm sentry-mask">
-              <Localized
-                id="onboarding-wifi_creds-ssid"
-                attrs={{ placeholder: true, label: true }}
-              >
-                <Input
-                  control={control}
-                  rules={{ required: true }}
-                  name="ssid"
-                  type="text"
-                  label="SSID"
-                  placeholder="ssid"
-                  variant="secondary"
-                />
-              </Localized>
+              <WifiNetworks control={control} setValue={setValue} />
               <Localized
                 id="onboarding-wifi_creds-password"
                 attrs={{ placeholder: true, label: true }}

@@ -1,3 +1,4 @@
+import { WifiNetworks } from '@/components/WifiNetworks';
 import { Localized } from '@fluent/react';
 import { useOnboarding } from '@/hooks/onboarding';
 import { useWifiForm } from '@/hooks/wifi-form';
@@ -6,27 +7,22 @@ import { Input } from '@/components/commons/Input';
 import { Typography } from '@/components/commons/Typography';
 import classNames from 'classnames';
 import { WifiIcon } from '@/components/commons/icon/WifiIcon';
-import { DongleSectionContent } from './Dongle';
 
 export function WifiCredsPage() {
   const { applyProgress, state } = useOnboarding();
-  const { control, handleSubmit, submitWifiCreds, formState } = useWifiForm();
+  const { control, handleSubmit, submitWifiCreds, formState, setValue } =
+    useWifiForm();
 
   applyProgress(0.2);
 
   return (
     <div className="flex flex-col w-full h-full xs:justify-center items-center">
-      <div
-        className={classNames('grid gap-4 max-w-6xl p-4', {
-          'xs:grid-cols-2': state.alonePage,
-        })}
-      >
-        {state.alonePage && <DongleSectionContent />}
+      <div className="flex flex-col w-full max-w-xl mx-auto p-4">
         <form
           className="flex flex-col gap-2"
           onSubmit={handleSubmit(submitWifiCreds)}
         >
-          <div className="flex gap-2 items-center">
+          <div className="flex gap-2 items-center justify-center">
             <div className="bg-accent-background-30 rounded-full p-2 fill-background-10">
               <WifiIcon variant="navbar" value={1} size={24} />
             </div>
@@ -45,20 +41,7 @@ export function WifiCredsPage() {
                 state.alonePage && 'bg-background-60'
               )}
             >
-              <Localized
-                id="onboarding-wifi_creds-ssid"
-                attrs={{ placeholder: true, label: true }}
-              >
-                <Input
-                  control={control}
-                  rules={{ required: true }}
-                  name="ssid"
-                  type="text"
-                  label="SSID"
-                  placeholder="ssid"
-                  variant="secondary"
-                />
-              </Localized>
+              <WifiNetworks control={control} setValue={setValue} />
               <Localized
                 id="onboarding-wifi_creds-password"
                 attrs={{ placeholder: true, label: true }}

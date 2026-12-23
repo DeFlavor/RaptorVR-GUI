@@ -10,6 +10,7 @@ import {
   GHGet,
   GHReturn,
   OSStats,
+  WifiScan,
 } from './preload/interface';
 
 export const IPC_CHANNELS = {
@@ -21,6 +22,7 @@ export const IPC_CHANNELS = {
   UPDATER_INSTALL: 'updater-install',
   OPEN_URL: 'open-url',
   OS_STATS: 'os-stats',
+  WIFI_SCAN: 'wifi-scan',
   WINDOW_ACTIONS: 'window-actions',
   LOG: 'log',
   STORAGE: 'storage',
@@ -37,6 +39,7 @@ export const IPC_CHANNELS = {
 export interface IpcInvokeMap {
   [IPC_CHANNELS.OPEN_URL]: (url: string) => void;
   [IPC_CHANNELS.OS_STATS]: () => Promise<OSStats>;
+  [IPC_CHANNELS.WIFI_SCAN]: () => Promise<WifiScan>;
   [IPC_CHANNELS.UPDATER_GET_STATUS]: () => AppUpdateStatus;
   [IPC_CHANNELS.UPDATER_CHECK]: () => Promise<void>;
   [IPC_CHANNELS.UPDATER_DOWNLOAD]: () => Promise<void>;

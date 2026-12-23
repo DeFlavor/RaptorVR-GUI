@@ -213,12 +213,6 @@ export function ConnectTrackersPage() {
               block
             />
           </Localized>
-          <video
-            src={'/videos/turn-on-tracker.webm'}
-            loop
-            autoPlay
-            className="w-full aspect-video rounded-md mt-2"
-          />
           <div className="flex gap-3 pt-5 justify-end w-full">
             <Button
               variant="tertiary"

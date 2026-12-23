@@ -11,10 +11,11 @@ export interface WifiFormData {
 export function useWifiForm() {
   const navigate = useNavigate();
   const { state, setWifiCredentials } = useOnboarding();
-  const { register, reset, handleSubmit, formState, control } =
+  const { register, reset, handleSubmit, formState, control, setValue } =
     useForm<WifiFormData>({
-      defaultValues: {},
-      reValidateMode: 'onSubmit',
+      defaultValues: { ssid: '', password: '' },
+      mode: 'onChange',
+      reValidateMode: 'onChange',
     });
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export function useWifiForm() {
   };
 
   return {
+    setValue,
     submitWifiCreds,
     handleSubmit,
     register,

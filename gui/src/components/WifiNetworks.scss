@@ -1,0 +1,43 @@
+.raptor-wifi-list {
+  width: 0;
+  text-overflow: ellipsis;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+  option {
+    white-space: pre;
+    color: CanvasText;
+    background: Canvas;
+  }
+}
+.raptor-wifi-refresh {
+  width: 42px;
+  height: 42px;
+  &:hover:not(:disabled) {
+    filter: brightness(1.15);
+  }
+}
+.raptor-wifi-list:focus-visible,
+.raptor-wifi-refresh:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .raptor-wifi-list:not(:disabled) {
+    animation: raptor-wifi-ready 180ms ease-out;
+  }
+  .raptor-wifi-refresh[aria-busy='true'] svg {
+    animation: raptor-wifi-spin 900ms linear infinite;
+  }
+}
+@keyframes raptor-wifi-ready {
+  from {
+    opacity: 0.5;
+    transform: translateY(2px);
+  }
+}
+@keyframes raptor-wifi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

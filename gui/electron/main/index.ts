@@ -11,6 +11,7 @@ import {
   Tray,
 } from 'electron';
 import { IPC_CHANNELS } from '../shared';
+import { scanWifi } from './wifi';
 import path, { dirname, join } from 'path';
 import open from 'open';
 import trayIcon from '../resources/icons/icon.png?asset';
@@ -82,6 +83,25 @@ handleIpc(IPC_CHANNELS.GH_FETCH, async (e, options) => {
       return null;
     return fetch(options.url).then((res) => res.json());
   }
+});
+
+handleIpc(IPC_CHANNELS.WIFI_SCAN, async (event) => {
+  const frame = event.senderFrame;
+  const allowed =
+    !app.isPackaged && process.env.ELECTRON_RENDERER_URL
+      ? new URL(process.env.ELECTRON_RENDERER_URL)
+      : new URL('app://./index.html');
+  if (
+    !mainWindow ||
+    event.sender !== mainWindow.webContents ||
+    !frame ||
+    frame !== mainWindow.webContents.mainFrame
+  )
+    return { state: 'unavailable' as const };
+  const target = new URL(frame.url);
+  if (target.protocol !== allowed.protocol || target.host !== allowed.host)
+    return { state: 'unavailable' as const };
+  return scanWifi();
 });
 
 handleIpc(IPC_CHANNELS.OS_STATS, async () => {

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.18)
+project(raptor_wifi LANGUAGES CXX)
+add_executable(raptor-wifi windows.cpp)
+target_compile_features(raptor-wifi PRIVATE cxx_std_17)
+target_compile_definitions(raptor-wifi PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
+target_link_libraries(raptor-wifi PRIVATE wlanapi)
+set_property(TARGET raptor-wifi PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")

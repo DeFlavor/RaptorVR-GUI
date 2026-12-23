@@ -94,6 +94,7 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm --dir gui test:updater
+          node --experimental-strip-types --test gui/tests/wifi.test.mjs
           node --test tools/tests/sync-slimevr.test.mjs
           pnpm --dir gui lint
 
@@ -255,6 +256,17 @@ jobs:
       - name: Extract GUI for Electron
         shell: bash
         run: mkdir -p gui/out && tar -xzf slimevr-gui-dist.tar.gz -C gui/out
+      - name: Build Wi-Fi network picker (Windows)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          cmake -S gui/native/wifi -B gui/native/wifi/build -A x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build gui/native/wifi/build --config Release
+      - name: Build Wi-Fi network picker (universal macOS)
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: bash gui/native/wifi/build-mac.sh
       - name: Run Electron Builder
         shell: bash
         env:
@@ -275,6 +287,19 @@ jobs:
             ${{ matrix.platform == 'macos' && '--universal' || '' }} \
             --config.extraMetadata.version="$VERSION" \
             --publish never
+      - name: Validate native network pickers
+        if: matrix.platform == 'windows' || matrix.platform == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ matrix.platform }}" == windows ]]; then
+            test -s gui/dist/artifacts/win/win-unpacked/resources/raptor-wifi.exe
+          else
+            helper=$(find gui/dist/artifacts/mac -path '*/Contents/Resources/raptor-wifi' -type f -print -quit)
+            test -n "$helper" && test -x "$helper" || exit 1
+            xcrun lipo -verify_arch arm64 x86_64 "$helper"
+            /usr/libexec/PlistBuddy -c 'Print :NSLocationUsageDescription' "$(dirname "$helper")/../Info.plist"
+          fi
       - if: matrix.platform == 'windows'
         name: Validate bundled Java runtime
         shell: pwsh

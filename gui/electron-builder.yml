@@ -68,6 +68,9 @@ rpm:
   afterRemove: './electron/resources/scripts/postremove.sh'
 
 win:
+  extraResources:
+    - from: './native/wifi/build/Release/raptor-wifi.exe'
+      to: 'raptor-wifi.exe'
   artifactName: 'Raptor-VR-GUI-Windows-${arch}.${ext}'
   target:
     - target: nsis
@@ -106,6 +109,12 @@ msiWrapped:
   wrappedInstallerArgs: '/S /allusers'
 
 mac:
+  extendInfo:
+    NSLocationUsageDescription: 'Show nearby Wi-Fi network names when you connect your trackers.'
+    NSLocationWhenInUseUsageDescription: 'Show nearby Wi-Fi network names when you connect your trackers.'
+  extraResources:
+    - from: './native/wifi/build/raptor-wifi'
+      to: 'raptor-wifi'
   target:
     - target: dmg
     - target: zip
