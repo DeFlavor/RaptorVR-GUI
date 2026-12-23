@@ -31,7 +31,7 @@ jobs:
       - id: set-matrix
         shell: bash
         run: |
-          BASE='[{"os":"ubuntu-22.04","platform":"linux"},{"os":"windows-latest","platform":"windows"},{"os":"macos-latest","platform":"macos"}]'
+          BASE='[{"os":"ubuntu-22.04","platform":"linux"},{"os":"windows-latest","platform":"windows"},{"os":"macos-26-intel","platform":"macos"}]'
           RESULT=$(echo "$BASE" | jq -c '.')
           RESULT_CPP=$(echo "$RESULT" | jq -c '[ .[] | select ( (.platform != "macos") and ( (.platform != "windows") or (.os | endswith("-arm") | not) ) ) ]')
 
