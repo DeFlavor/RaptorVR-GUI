@@ -297,7 +297,7 @@ jobs:
           else
             helper=$(find gui/dist/artifacts/mac -path '*/Contents/Resources/raptor-wifi' -type f -print -quit)
             test -n "$helper" && test -x "$helper" || exit 1
-            xcrun lipo -verify_arch arm64 x86_64 "$helper"
+            xcrun lipo "$helper" -verify_arch arm64 x86_64
             /usr/libexec/PlistBuddy -c 'Print :NSLocationUsageDescription' "$(dirname "$helper")/../Info.plist"
           fi
       - if: matrix.platform == 'windows'
