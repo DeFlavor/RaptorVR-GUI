@@ -292,7 +292,7 @@ export function TrackersAssignPage() {
       />
       <div className="raptor-assignment w-full h-full xs:p-4 p-2 flex justify-center">
         <div className="flex xs:gap-4 w-full max-w-screen-xl flex-col md:flex-row">
-          <div className="raptor-assignment__controls flex flex-col xs:gap-3 gap-2 w-full md:max-w-md">
+          <div className="raptor-assignment__controls flex flex-col xs:gap-3 gap-2 w-full md:max-w-md md:min-h-0 md:overflow-y-auto">
             <Typography variant="main-title" color="accent">
               {l10n.getString('onboarding-assign_trackers-title')}
             </Typography>

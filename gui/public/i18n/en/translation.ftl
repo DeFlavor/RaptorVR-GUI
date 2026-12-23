@@ -1140,6 +1140,7 @@ onboarding-assign_trackers-option-amount = { $trackersCount ->
 onboarding-assign_trackers-option-label = { $mode ->
     [lower-body] Lower-Body Set
     [core] Core Set
+    [core-waist] Core + Waist Set
     [enhanced-core] Enhanced Core Set
     [full-body] Full-Body Set
     *[all] All Trackers
@@ -1147,6 +1148,7 @@ onboarding-assign_trackers-option-label = { $mode ->
 onboarding-assign_trackers-option-description = { $mode ->
     [lower-body] Minimum for VR full-body tracking
     [core] + Enhanced spine tracking
+    [core-waist] + Separate hip and waist tracking
     [enhanced-core] + Foot rotation
     [full-body] + Elbow tracking
     *[all] All available tracker assignments

@@ -13,6 +13,7 @@ import { connectedIMUTrackersAtom } from '@/store/app-store';
 const ASSIGN_MODE_OPTIONS = [
   AssignMode.LowerBody,
   AssignMode.Core,
+  AssignMode.CoreWaist,
   AssignMode.EnhancedCore,
   AssignMode.FullBody,
 ].reduce(

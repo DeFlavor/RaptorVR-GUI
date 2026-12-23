@@ -16,6 +16,7 @@ export interface WindowConfig {
 export enum AssignMode {
   LowerBody = 'lower-body',
   Core = 'core',
+  CoreWaist = 'core-waist',
   EnhancedCore = 'enhanced-core',
   FullBody = 'full-body',
   All = 'all',

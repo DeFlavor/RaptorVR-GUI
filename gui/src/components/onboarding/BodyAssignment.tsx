@@ -62,6 +62,13 @@ export const ASSIGNMENT_MODES: Record<AssignMode, BodyPart[]> = {
   [AssignMode.LowerBody]: [BodyPart.CHEST, ...LEGS_PARTS],
   //  x6 (5 + 1)
   [AssignMode.Core]: [BodyPart.CHEST, BodyPart.HIP, ...LEGS_PARTS],
+  // x7: the waist tracker is separate from the hip; this set has no feet.
+  [AssignMode.CoreWaist]: [
+    BodyPart.CHEST,
+    BodyPart.WAIST,
+    BodyPart.HIP,
+    ...LEGS_PARTS,
+  ],
   //  x8 (5 + 3)
   [AssignMode.EnhancedCore]: [
     BodyPart.CHEST,
