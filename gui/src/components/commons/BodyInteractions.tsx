@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { BodyPart } from 'solarxr-protocol';
+import { useLocalization } from '@fluent/react';
 import { PersonFrontIcon } from './PersonFrontIcon';
 import { useBreakpoint } from '@/hooks/breakpoint';
 
@@ -35,6 +36,7 @@ export function BodyInteractions({
   mirror: boolean;
 }) {
   const { isMobile } = useBreakpoint('mobile');
+  const { l10n } = useLocalization();
 
   const personRef = useRef<HTMLDivElement | null>(null);
   const leftContainerRef = useRef<HTMLDivElement | null>(null);
@@ -119,7 +121,10 @@ export function BodyInteractions({
             controlPosition.left < slot.left ? controlPosition.width : 0;
 
           const constolLeft = controlPosition.left + offsetX;
-          const LINE_BREAK_WIDTH = isMobile ? 20 : 40;
+          const LINE_BREAK_WIDTH = Math.min(
+            isMobile ? 16 : 32,
+            Math.abs(slot.left + slot.width / 2 - constolLeft) / 2
+          );
           const leftOffsetX =
             LINE_BREAK_WIDTH * (controlPosition.left < slot.left ? -1 : 1);
 
@@ -156,6 +161,8 @@ export function BodyInteractions({
     const mutationObserver = new MutationObserver(updateSlots);
 
     resizeObserver.observe(personRef.current);
+    resizeObserver.observe(leftContainerRef.current);
+    resizeObserver.observe(rightContainerRef.current);
 
     mutationObserver.observe(rightContainerRef.current, {
       attributes: true,
@@ -181,7 +188,7 @@ export function BodyInteractions({
         width="100%"
         height="100%"
       />
-      <div className="flex w-full h-full gap-5">
+      <div className="raptor-body-map__layout flex w-full h-full gap-5">
         <div ref={leftContainerRef} className="z-10">
           {leftControls}
         </div>
@@ -191,7 +198,7 @@ export function BodyInteractions({
             'raptor-body-map__figure relative flex justify-center flex-grow'
           )}
         >
-          <PersonFrontIcon mirror={mirror} />
+          <PersonFrontIcon mirror={mirror} compact />
           {slotsButtonsPos.map(
             ({
               top,
@@ -215,10 +222,10 @@ export function BodyInteractions({
                   hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
                 )}
                 onClick={() => onSelectRole((BodyPart as any)[id])}
-                aria-label={`Assign tracker to ${id
-                  .toLowerCase()
-                  .replaceAll('_', ' ')}`}
-                title={id.toLowerCase().replaceAll('_', ' ')}
+                disabled={hidden}
+                aria-hidden={hidden}
+                aria-label={l10n.getString('body_part-' + id)}
+                title={l10n.getString('body_part-' + id)}
                 style={{
                   top: top + height / 2 + buttonOffset.top,
                   left: left + width / 2 + buttonOffset.left,

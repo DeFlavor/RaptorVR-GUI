@@ -430,6 +430,155 @@ body {
   font-weight: 500;
 }
 
+// A shrink-to-fit dialog can give an auto-sized SVG zero width. Reserve the
+// center column independently of the translated labels or connected names.
+.raptor-single-assignment {
+  width: min(1160px, calc(100% - 24px));
+  max-height: calc(100dvh - 64px);
+  overscroll-behavior: contain;
+}
+
+.raptor-single-assignment__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  padding: 4px;
+}
+
+.raptor-single-assignment__stage {
+  min-width: 0;
+  padding: 12px 8px;
+  border: 1px solid rgba(var(--background-10), 0.12);
+  background: rgb(var(--background-70));
+
+  .raptor-body-map {
+    height: clamp(480px, 100dvh - 188px, 700px);
+  }
+}
+
+// Below the two-column breakpoint, let the page scroll instead of shrinking
+// the body into the space left over after the setup instructions.
+@screen nmd {
+  .raptor-assignment {
+    overflow-y: auto;
+  }
+
+  .raptor-assignment__controls {
+    flex-shrink: 0;
+  }
+
+  .raptor-assignment__stage {
+    flex: none;
+    height: clamp(500px, 110vw, 680px);
+  }
+}
+
+@screen mobile {
+  .raptor-single-assignment__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .raptor-single-assignment__stage .raptor-body-map {
+    height: clamp(448px, 103vw, 600px);
+  }
+}
+
+.raptor-single-assignment__stage,
+.raptor-assignment__stage {
+  .raptor-body-map__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .raptor-body-map__figure {
+    container-type: size;
+  }
+
+  .raptor-assignment-mascot {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .control {
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+
+    > * {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    > p:not(:first-child) {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // The waist and hip anchors are 120 SVG units apart. Stay inside that
+  // distance in both portrait and landscape to keep them individually usable.
+  .raptor-tracker-marker {
+    width: clamp(28px, min(14cqw, 7cqh), 38px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .raptor-tracker-marker__circle {
+    width: 80%;
+    height: 80%;
+    border-color: #77deff;
+    background: rgb(var(--background-90));
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .raptor-tracker-marker__core {
+    background: #77deff;
+  }
+
+  // The headset and hands are available in every layout but don't count as
+  // IMU trackers. Keep these reference points distinct from the selected kit.
+  .raptor-tracker-marker:is(
+      [data-body-part='HEAD'],
+      [data-body-part$='_HAND']
+    ):not(:hover, :focus-visible)
+    .raptor-tracker-marker__circle:not(
+      .raptor-tracker-marker__circle--assigned
+    ) {
+    width: 60%;
+    height: 60%;
+    border-color: rgb(var(--background-30));
+
+    .raptor-tracker-marker__core {
+      background: transparent;
+    }
+  }
+
+  .raptor-tracker-marker__circle--assigned {
+    border-color: rgb(var(--success));
+    background: rgb(var(--success));
+
+    .raptor-tracker-marker__core {
+      width: 32%;
+      height: 56%;
+      border: solid #10242b;
+      border-width: 0 2px 2px 0;
+      border-radius: 0;
+      background: transparent;
+      transform: translateY(-1px) rotate(45deg);
+    }
+  }
+
+  .raptor-tracker-marker:is(:hover, :focus-visible)
+    .raptor-tracker-marker__circle {
+    border-color: #fff;
+    box-shadow: 0 0 0 3px rgba(46, 211, 255, 0.55);
+  }
+}
+
 .raptor-assignment-mascot {
   width: auto;
   height: 100%;
@@ -644,9 +793,7 @@ body {
   .raptor-assignment__controls {
     padding: 14px;
   }
-  .raptor-assignment__stage {
-    min-height: 640px;
-  }
+
   .raptor-assignment__stage-meta {
     top: 10px;
   }

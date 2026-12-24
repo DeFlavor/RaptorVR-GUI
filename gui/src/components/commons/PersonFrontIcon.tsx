@@ -32,7 +32,13 @@ type BodyAnchor = {
  * A neutral, original RaptorVR assignment mannequin. The invisible anchors are
  * consumed by BodyInteractions to place the assignment controls over the SVG.
  */
-export function PersonFrontIcon({ mirror = true }: { mirror?: boolean }) {
+export function PersonFrontIcon({
+  mirror = true,
+  compact = false,
+}: {
+  mirror?: boolean;
+  compact?: boolean;
+}) {
   const left = +!mirror;
   const right = +mirror;
 
@@ -48,14 +54,14 @@ export function PersonFrontIcon({ mirror = true }: { mirror?: boolean }) {
     { part: SIDES[right].lowerArm, x: 772, y: 746, rotation: -18 },
     { part: SIDES[right].hand, x: 810, y: 882, rotation: -10 },
     { part: SIDES[right].upperLeg, x: 611, y: 985, rotation: -4 },
-    { part: SIDES[right].lowerLeg, x: 630, y: 1210, rotation: -2 },
+    { part: SIDES[right].lowerLeg, x: 618, y: 1300, rotation: -2 },
     { part: SIDES[right].foot, x: 662, y: 1430, rotation: 8 },
     { part: SIDES[left].shoulder, x: 370, y: 442, rotation: 8 },
     { part: SIDES[left].upperArm, x: 308, y: 575, rotation: 15 },
     { part: SIDES[left].lowerArm, x: 252, y: 746, rotation: 18 },
     { part: SIDES[left].hand, x: 214, y: 882, rotation: 10 },
     { part: SIDES[left].upperLeg, x: 413, y: 985, rotation: 4 },
-    { part: SIDES[left].lowerLeg, x: 394, y: 1210, rotation: 2 },
+    { part: SIDES[left].lowerLeg, x: 406, y: 1300, rotation: 2 },
     { part: SIDES[left].foot, x: 362, y: 1430, rotation: -8 },
   ];
 
@@ -63,7 +69,7 @@ export function PersonFrontIcon({ mirror = true }: { mirror?: boolean }) {
     <svg
       className="raptor-assignment-mascot"
       width="100%"
-      viewBox="0 0 1024 1536"
+      viewBox={compact ? '128 0 768 1536' : '0 0 1024 1536'}
       xmlns="http://www.w3.org/2000/svg"
       aria-label="Gray faceless RaptorVR tracker-assignment mannequin"
       role="img"

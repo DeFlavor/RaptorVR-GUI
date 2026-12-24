@@ -374,7 +374,7 @@ export function TrackersAssignPage() {
                 {String(trackers.length).padStart(2, '0')}
               </strong>
             </div>
-            <div className="md:w-full md:h-full h-full max-w-[770px] flex flex-col overflow-y-clip tall:py-10">
+            <div className="w-full min-w-0 h-full max-w-[770px] flex flex-col pt-10 pb-3 px-2">
               <BodyAssignment
                 dotSize={15}
                 onlyAssigned={false}

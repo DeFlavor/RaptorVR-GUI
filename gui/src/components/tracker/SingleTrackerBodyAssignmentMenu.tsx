@@ -33,6 +33,7 @@ export function SingleTrackerBodyAssignmentMenu({
     <>
       <ReactModal
         isOpen={isOpen}
+        contentLabel={l10n.getString('body_assignment_menu')}
         shouldCloseOnOverlayClick
         shouldCloseOnEsc
         onRequestClose={onClose}
@@ -40,45 +41,42 @@ export function SingleTrackerBodyAssignmentMenu({
           'fixed top-0 right-0 left-0 bottom-0 flex flex-col items-center w-full h-full justify-center bg-background-90 bg-opacity-90 z-20'
         )}
         className={classNames(
-          'focus:ring-transparent focus:ring-offset-transparent focus:outline-transparent outline-none mt-12 z-10 overflow-y-auto'
+          'raptor-single-assignment focus:ring-transparent focus:ring-offset-transparent focus:outline-transparent outline-none mt-12 z-10 overflow-y-auto'
         )}
       >
-        <div className="flex w-full h-full flex-col gap-10 px-3">
-          <div className="flex xs:flex-row h-full xs:gap-8 mobile:flex-col  xs:justify-center items-center">
-            <div className="flex flex-col xs:max-w-sm gap-3">
-              <Typography variant="mobile-title" bold>
-                {l10n.getString('body_assignment_menu')}
-              </Typography>
-              <Typography>
-                {l10n.getString('body_assignment_menu-description')}
-              </Typography>
-              <div className="flex">
-                <Button
-                  variant="secondary"
-                  to="/onboarding/trackers-assign"
-                  state={{ alonePage: true }}
-                >
-                  {l10n.getString('body_assignment_menu-manage_trackers')}
-                </Button>
-              </div>
-              <TrackerAssignOptions variant={isMobile ? 'dropdown' : 'radio'} />
+        <div className="raptor-single-assignment__layout">
+          <div className="flex flex-col min-w-0 gap-3">
+            <Typography variant="mobile-title" bold>
+              {l10n.getString('body_assignment_menu')}
+            </Typography>
+            <Typography>
+              {l10n.getString('body_assignment_menu-description')}
+            </Typography>
+            <div className="flex">
+              <Button
+                variant="secondary"
+                to="/onboarding/trackers-assign"
+                state={{ alonePage: true }}
+              >
+                {l10n.getString('body_assignment_menu-manage_trackers')}
+              </Button>
             </div>
-            <div className="flex flex-col xs:flex-grow gap-3 rounded-xl fill-background-50 py-2">
-              <BodyAssignment
-                mirror={config?.mirrorView ?? defaultConfig.mirrorView}
-                width={isMobile ? 160 : undefined}
-                onlyAssigned={false}
-                assignMode={config?.assignMode ?? defaultConfig.assignMode}
-                onRoleSelected={tryOpenChokerWarning}
-              />
-              <div className="flex justify-center">
-                <Button
-                  variant="secondary"
-                  onClick={() => onRoleSelected(BodyPart.NONE)}
-                >
-                  {l10n.getString('body_assignment_menu-unassign_tracker')}
-                </Button>
-              </div>
+            <TrackerAssignOptions variant={isMobile ? 'dropdown' : 'radio'} />
+          </div>
+          <div className="raptor-single-assignment__stage flex flex-col items-center gap-3 rounded-xl fill-background-50">
+            <BodyAssignment
+              mirror={config?.mirrorView ?? defaultConfig.mirrorView}
+              onlyAssigned={false}
+              assignMode={config?.assignMode ?? defaultConfig.assignMode}
+              onRoleSelected={tryOpenChokerWarning}
+            />
+            <div className="flex justify-center">
+              <Button
+                variant="secondary"
+                onClick={() => onRoleSelected(BodyPart.NONE)}
+              >
+                {l10n.getString('body_assignment_menu-unassign_tracker')}
+              </Button>
             </div>
           </div>
         </div>
